@@ -1,0 +1,4 @@
+# Disable MediaTek MT7925 onboard Bluetooth (use external adapter instead)
+# Only unbinds the btusb driver, does not affect WiFi
+# Install: sudo cp 99-disable-onboard-bt.rules /etc/udev/rules.d/ && sudo udevadm control --reload-rules
+SUBSYSTEM=="usb", DRIVER=="btusb", ATTRS{idVendor}=="0e8d", ATTRS{idProduct}=="0717", RUN+="/bin/sh -c 'echo %k > /sys/bus/usb/drivers/btusb/unbind'"
